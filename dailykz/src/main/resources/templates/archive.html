@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Архив — DailyKZ</title>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+<header class="container header">
+  <a href="/" class="brand">DailyKZ</a>
+  <nav>
+    <a href="/archive" class="active">Архив</a>
+    <a href="/favorites" sec:authorize="isAuthenticated()">Избранное</a>
+    <a href="/login" sec:authorize="!isAuthenticated()">Войти</a>
+    <a href="/logout" sec:authorize="isAuthenticated()">Выйти</a>
+  </nav>
+</header>
+<main class="container archive">
+  <section class="filters">
+    <form method="get" action="/archive">
+      <select name="category">
+        <option th:selected="${category == null}" value="">Все категории</option>
+        <option th:each="c : ${T(com.kazculture.dailykz.model.Category).values()}"
+                th:value="${c}" th:text="${c}"
+                th:selected="${c == category}"></option>
+      </select>
+      <button class="btn" type="submit">Фильтр</button>
+    </form>
+  </section>
+  <section class="grid">
+    <a class="card" th:each="c : ${page.content}" th:href="@{'/cards/' + ${c.id}}">
+      <img th:if="${c.imageUrl}" th:src="${c.imageUrl}" alt="img"/>
+      <div class="card-body">
+        <h3 th:text="${c.title}">Title</h3>
+        <p class="subtitle" th:text="${c.subtitle}">Subtitle</p>
+        <div class="tiny-meta">
+          <span th:text="${c.publishDate}">2025-01-01</span>
+          <span th:text="${c.category}">TRADITION</span>
+        </div>
+      </div>
+    </a>
+  </section>
+  <section class="pagination" th:if="${page.totalPages > 1}">
+    <a th:if="${!page.first}" th:href="@{/archive(page=${page.number - 1}, size=${page.size}, category=${category})}">Назад</a>
+    <span>Стр. <span th:text="${page.number + 1}">1</span> из <span th:text="${page.totalPages}">1</span></span>
+    <a th:if="${!page.last}" th:href="@{/archive(page=${page.number + 1}, size=${page.size}, category=${category})}">Вперед</a>
+  </section>
+</main>
+<footer class="container footer">© DailyKZ</footer>
+</body>
+</html>

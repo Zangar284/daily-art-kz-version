@@ -1,0 +1,19 @@
+:root { --fg:#111; --muted:#666; --bg:#fff; --brand:#0ea5e9; }
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--fg); background:var(--bg)}
+.container{max-width:920px;margin:0 auto;padding:16px}
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}
+.brand{font-weight:700;color:var(--brand)}
+.nav a{color:var(--fg);text-decoration:none;margin-left:12px}
+.daily{padding:16px 0}
+.card-hero{display:grid;grid-template-columns: 1fr; gap:16px}
+.hero-img{width:100%;height:auto;border-radius:8px}
+.hero-meta h1{margin:0 0 6px}
+.subtitle{margin:0 0 8px;color:var(--muted);font-weight:500}
+.meta{color:var(--muted);margin-bottom:12px}
+.actions{display:flex;gap:8px;margin-bottom:8px}
+.btn{background:var(--brand);color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+.btn-outline{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.content p{line-height:1.6;margin:12px 0}
+.footer{border-top:1px solid #eee;padding-top:12px;margin-top:24px;color:var(--muted)}
+@media(min-width:768px){.card-hero{grid-template-columns: 2fr 3fr}}

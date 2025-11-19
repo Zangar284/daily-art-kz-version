@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title th:text="${card.title}">Detail</title>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+<header class="container header">
+  <a href="/" class="brand">DailyKZ</a>
+  <nav>
+    <a href="/archive">Архив</a>
+    <a href="/favorites" sec:authorize="isAuthenticated()">Избранное</a>
+    <a href="/login" sec:authorize="!isAuthenticated()">Войти</a>
+    <a href="/logout" sec:authorize="isAuthenticated()">Выйти</a>
+  </nav>
+</header>
+<main class="container detail">
+  <article class="detail-article">
+    <img th:if="${card.imageUrl}" th:src="${card.imageUrl}" alt="image" class="detail-img"/>
+    <h1 th:text="${card.title}">Title</h1>
+    <h2 class="subtitle" th:text="${card.subtitle}">Subtitle</h2>
+    <div class="meta">
+      <span th:if="${card.author}" th:text="${card.author}"></span>
+      <span th:if="${card.city}"> · <span th:text="${card.city}"></span></span>
+      <span th:if="${card.period}"> · <span th:text="${card.period}"></span></span>
+      <span> · <strong th:text="${card.category}">TRADITION</strong></span>
+      <span> · <span th:text="${card.publishDate}">2025-01-01</span></span>
+    </div>
+    <div class="actions">
+      <form th:action="@{/favorites/toggle}" method="post" sec:authorize="isAuthenticated()">
+        <input type="hidden" name="cardId" th:value="${card.id}"/>
+        <input type="hidden" name="redirect" th:value="${#httpServletRequest.requestURI}"/>
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+        <button class="btn btn-outline" th:text="${isFavorite} ? 'Убрать из избранного' : 'В избранное'"></button>
+      </form>
+      <a href="/login" class="btn btn-outline" sec:authorize="!isAuthenticated()">В избранное</a>
+      <button class="btn btn-outline" onclick="navigator.clipboard.writeText(window.location.href)">Поделиться</button>
+      <a href="/archive" class="btn">В архив</a>
+    </div>
+    <div class="content" th:utext="${#strings.replace(card.content, '\n', '<br/>')}">Content</div>
+    <div class="source" th:if="${card.sourceUrl}">
+      Источник: <a th:href="${card.sourceUrl}" target="_blank" rel="noreferrer" th:text="${card.sourceUrl}">source</a>
+    </div>
+  </article>
+</main>
+<footer class="container footer">© DailyKZ</footer>
+</body>
+</html>
+

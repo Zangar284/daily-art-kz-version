@@ -1,0 +1,16 @@
+com\kazculture\dailykz\favorite\FavoriteController.class
+com\kazculture\dailykz\card\Card.class
+com\kazculture\dailykz\favorite\FavoriteService.class
+com\kazculture\dailykz\model\Category.class
+com\kazculture\dailykz\favorite\FavoriteRepository.class
+com\kazculture\dailykz\card\CardService.class
+com\kazculture\dailykz\card\CardRepository.class
+com\kazculture\dailykz\card\CardController.class
+com\kazculture\dailykz\config\SecurityConfig.class
+com\kazculture\dailykz\DailykzApplication.class
+com\kazculture\dailykz\favorite\Favorite.class
+com\kazculture\dailykz\config\DataInitializer.class
+com\kazculture\dailykz\card\Card$CardBuilder.class
+com\kazculture\dailykz\web\HomeController.class
+com\kazculture\dailykz\config\CorsConfig.class
+com\kazculture\dailykz\favorite\Favorite$FavoriteBuilder.class

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="kk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Избранное — DailyKZ</title>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+<header class="container header">
+  <a href="/" class="brand">DailyKZ</a>
+  <nav>
+    <a href="/archive">Архив</a>
+    <a href="/favorites" class="active" sec:authorize="isAuthenticated()">Избранное</a>
+    <a href="/logout" sec:authorize="isAuthenticated()">Выйти</a>
+  </nav>
+</header>
+<main class="container archive">
+  <h1>Избранное</h1>
+  <section class="grid">
+    <a class="card" th:each="c : ${cards}" th:href="@{'/cards/' + ${c.id}}">
+      <img th:if="${c.imageUrl}" th:src="${c.imageUrl}" alt="img"/>
+      <div class="card-body">
+        <h3 th:text="${c.title}">Title</h3>
+        <p class="subtitle" th:text="${c.subtitle}">Subtitle</p>
+        <div class="tiny-meta">
+          <span th:text="${c.publishDate}">2025-01-01</span>
+          <span th:text="${c.category}">TRADITION</span>
+        </div>
+      </div>
+    </a>
+  </section>
+</main>
+<footer class="container footer">© DailyKZ</footer>
+</body>
+</html>
